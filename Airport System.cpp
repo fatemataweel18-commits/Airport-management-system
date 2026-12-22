@@ -860,11 +860,10 @@ void mainMenu() {
 }
 
 int main() {
-    // التسليم: البرنامج يفتح على المنيو، وفيه مدن ورحلات جاهزة
+    
     loadSampleData();
     mainMenu();
 
-    // الفيديو: سيناريو كامل لوحده (حطي // قدام السطرين اللي فوق)
     // testFullScenario();
 
     return 0;
