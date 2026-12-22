@@ -117,8 +117,7 @@ void undoLastBoarding() {
     BoardEntry e = boardedStack.top();
     boardedStack.pop();
     boardingPQ.push(e);
-    // [تعديل 2] نشيل الشنطة بس لو هي بتاعة نفس الراكب اللي بنعمله Undo
-    // (لو اتعمل Unload قبلها، الشنطة اللي فوق ممكن تكون بتاعة راكب تاني)
+
     if (!luggageStack.empty() && luggageStack.top() == e.p.passport)
         luggageStack.pop();
     cout << "Boarding of " << e.p.name << " was undone." << endl;
@@ -170,8 +169,7 @@ void menuBoarding() {
     int choice;
     do {
         cout << "\n===== Boarding & Landing =====" << endl;
-        // [تعديل 1] اتشال اختيار "Add passenger to boarding queue"،
-        // لأن الراكب بيدخل البوردنج أوتوماتيك من checkIn بتاع هاجر، والأرقام اتعدلت
+       
         cout << "1. Show boarding queue" << endl;
         cout << "2. Board next passenger" << endl;
         cout << "3. Board all passengers" << endl;
@@ -244,7 +242,7 @@ bool bookseat(const string& passport) {
     if (it == passengers.end()) {
         return false;
     }
-    // [تعديل 5] كانت ناقصة ||
+    
     if (waitlistMap.count(passport) || bookedPassports.count(passport)) {
         return false;
     }
@@ -252,7 +250,7 @@ bool bookseat(const string& passport) {
         bookedCount++;
         bookedPassports.insert(passport);
         it->second.hasBooking = true;
-        it->second.seatnumber = takeSeat();   // [تعديل 3]
+        it->second.seatnumber = takeSeat();  
         return true;
     }
     addtowaitlist(passport);
@@ -302,7 +300,7 @@ bool removeFromWaitlist(const string& passport) {
 }
 bool cancelBooking(const string& passport) {
     auto it = passengers.find(passport);
-    // [تعديل 5] كانت ناقصة ||
+    
     if (it == passengers.end() || !bookedPassports.count(passport)) {
         return false;
     }
@@ -310,12 +308,11 @@ bool cancelBooking(const string& passport) {
     string freedSeat = it->second.seatnumber;
     bookedPassports.erase(passport);
 
-    // تصفير بيانات الراكب اللي لغى
+     
     it->second.hasBooking = false;
     it->second.seatnumber = "";
     it->second.checkedIn = false;
 
-    // لو فيه حد في الانتظار، نرقيه لنفس المقعد
     if (waitHead != nullptr) {
         string nextPassport = waitHead->passport;
         removeFromWaitlist(nextPassport);
@@ -330,9 +327,9 @@ bool cancelBooking(const string& passport) {
         return true;
     }
 
-    // مفيش حد في الانتظار: الكرسي رجع فاضي
+    
     bookedCount--;
-    freeSeats.push_back(freedSeat);   // [تعديل 3] نحفظ الكرسي عشان يتدّي لأول حجز جاي
+    freeSeats.push_back(freedSeat);   
     return true;
 }
 bool checkIn(const string& passport) {
@@ -344,11 +341,11 @@ bool checkIn(const string& passport) {
         return false;
     }
     if (it->second.checkedIn) {
-        return false; // he checked in before
+        return false; 
     }
 
     it->second.checkedIn = true;
-    addToBoarding(it->second);   // passenger goes to the boarding queue
+    addToBoarding(it->second);  
     return true;
 }
 bool deletePassenger(const string& passport) {
@@ -366,8 +363,8 @@ bool deletePassenger(const string& passport) {
     passengers.erase(it);
     return true;
 }
-// parameter جديد للدرجة، وقيمته الافتراضية Economy
-// فالنداء القديم addPassenger("P1", "Sara") لسه شغال زي ما هو
+
+
 bool addPassenger(const string& passport, const string& name, TravelClass tc = ECONOMY) {
     if (passengers.find(passport) != passengers.end()) {
         return false;
@@ -375,7 +372,7 @@ bool addPassenger(const string& passport, const string& name, TravelClass tc = E
     passenger p;
     p.passport = passport;
     p.name = name;
-    p.travelClass = tc;   // [تعديل 1]
+    p.travelClass = tc;   
     p.seatnumber = "";
     p.hasBooking = false;
     p.checkedIn = false;
